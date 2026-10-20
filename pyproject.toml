@@ -1,0 +1,11 @@
+[project]
+name = "study-repo"
+version = "0.1.0"
+requires-python = ">=3.13"
+dependencies = [
+    "fastapi[standard]>=0.149.0",
+    "psycopg[binary]>=3.3.6",
+    "pwdlib[argon2]>=0.3.1",
+    "python-dotenv>=1.2.4",
+    "uvicorn>=0.54.0",
+]
