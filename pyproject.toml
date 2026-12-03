@@ -1,11 +1,32 @@
 [project]
-name = "study-repo"
+name = "likelion-backend-study-repo"
 version = "0.1.0"
-requires-python = ">=3.13"
+description = "FastAPI backend for the 2026 Fall LikeLion backend study"
+readme = "README.md"
+requires-python = ">=3.13,<3.14"
 dependencies = [
-    "fastapi[standard]>=0.149.0",
-    "psycopg[binary]>=3.3.6",
-    "pwdlib[argon2]>=0.3.1",
-    "python-dotenv>=1.2.4",
-    "uvicorn>=0.54.0",
+    "argon2-cffi>=25.1.0",
+    "email-validator>=2.3.0",
+    "fastapi[standard]>=0.116.0,<1.0.0",
+    "psycopg[binary]>=3.3.4",
+    "python-dotenv>=1.2.2",
+    "sqlalchemy>=2.0.52",
 ]
+
+[dependency-groups]
+dev = [
+    "httpx2>=2.9.0,<3.0.0",
+    "pytest>=8.4.0,<9.0.0",
+    "ruff>=0.12.0,<1.0.0",
+]
+
+[tool.pytest.ini_options]
+pythonpath = ["."]
+testpaths = ["tests"]
+
+[tool.ruff]
+line-length = 100
+target-version = "py313"
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "B", "UP"]
